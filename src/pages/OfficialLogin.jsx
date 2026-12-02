@@ -43,8 +43,17 @@ const OfficialLogin = () => {
         navigate('/official/dashboard');
       }
     } catch (err) {
-      showToast(err.message || 'Login failed. Enter email e.g. mla@vanta.gov.in and password "password".', 'error');
+      showToast(err.message || 'Login failed. Enter email e.g. mla@samadhan.gov.in and password "password".', 'error');
     }
+  };
+
+  const handleBypass = () => {
+    localStorage.setItem('user_token', 'demo-mla-token');
+    localStorage.setItem('user_role', 'MLA');
+    localStorage.setItem('user_name', 'Hon. Demo MLA');
+    localStorage.setItem('user_id', 'mla-1234');
+    showToast('Bypassed login for demo!', 'success');
+    navigate('/mla/dashboard');
   };
 
   const handleSignupSubmit = async (e) => {
@@ -93,7 +102,7 @@ const OfficialLogin = () => {
   return (
     <div className="auth-container">
       <div className="auth-modal">
-        <Link to="/" className="back-link">
+        <Link to="/portal" className="back-link">
           <ArrowLeft size={16} /> Back to Portal
         </Link>
         
@@ -213,7 +222,7 @@ const OfficialLogin = () => {
                 type="email"
                 id="signup-email"
                 className="form-input"
-                placeholder="official@vanta.gov.in"
+                placeholder="official@samadhan.gov.in"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -268,10 +277,19 @@ const OfficialLogin = () => {
         <div className="demo-credentials">
           <div className="demo-credentials-title">DEMO AUTHENTICATION TELETABS</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-            <div>MP Feed: <code>mp@vanta.gov.in</code></div>
-            <div>MLA Feed: <code>mla@vanta.gov.in</code></div>
+            <div>MP Feed: <code>mp@samadhan.gov.in</code></div>
+            <div>MLA Feed: <code>mla@samadhan.gov.in</code></div>
             <div>Password: <code>password</code></div>
           </div>
+        </div>
+
+        <div style={{ marginTop: '1.5rem', borderTop: '1px solid #1E1E35', paddingTop: '1rem', textAlign: 'center' }}>
+          <button 
+            onClick={handleBypass}
+            style={{ background: '#1E1E35', color: 'white', border: 'none', padding: '10px 20px', borderRadius: '6px', cursor: 'pointer', fontSize: '0.85rem', width: '100%', fontWeight: 600 }}
+          >
+            Bypass Login (Hackathon Demo)
+          </button>
         </div>
       </div>
     </div>
